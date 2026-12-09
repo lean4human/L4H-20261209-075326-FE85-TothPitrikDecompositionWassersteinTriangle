@@ -24,6 +24,30 @@
           "value": "判定中间密度矩阵的两侧运输允许采用不同纯态分解时，纯态的三角不等式能否经分解上的优化推广到密度矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero has no trace-one state, and an empty observable family gives zero distance. Empty ensembles fail mass one. Zero weights, repeated states and pure middle states are allowed.",
+        "correspondence": {
+          "conclusion": "The proposition asks if the direct distance from ρ to τ is at most the distance from ρ to ω plus that from ω to τ for every admissible triple.",
+          "correspondence": "Choose orthonormal coordinates and represent pure states by unit vectors. Spectral decompositions give feasible finite ensembles. The compact convex hull of the two projectors and the cost has an attained minimum on the slice with fixed marginals, identifying sInf with the source minimum.",
+          "definitions": "Use Eq. (19) for the two marginals, Eqs. (81) and (82) for the squared pure-state expectation cost, and Eq. (83) for its minimum weighted average before taking the square root.",
+          "hypotheses": "The inputs use finite dimension, a common finite family of Hermitian observables, and three density matrices. Each transport uses unit pure-state representatives and its own common probability weights.",
+          "reviewer": "site-review-NRSbR9MmPcikd18by1KeeZ32GobEoMqc0k6EEVmY-PI",
+          "scope": "The general Eq. (83) question allows mixed ω. Theorem 10 concerns pure ω. The separate Eq. (90) distance, the full observable family in Eq. (99) and Conjecture 1 in Eq. (98) have their own scopes.",
+          "source_statement": "Tóth and Pitrik, arXiv:2506.14523v6, §III.C.3, p. 11, asks for the triangle inequality and singles out the Eq. (83) decomposition distance. Theorem 10, Eq. (114), p. 12, states and proves it for pure ω."
+        },
+        "dependencies": "The mathematical inputs are Eqs. (19), (81)–(83), (114) and the compactness of the convex hull of the pure-pair projector and cost triples in finite dimension. The Lean target uses Mathlib matrix operations, finite sums, sInf and Real.sqrt.",
+        "domains": "Finite-dimensional complex Hilbert spaces use an orthonormal basis indexed by Fin d. The finite observable and ensemble families are indexed by Fin N and Fin K. The weights and costs are real.",
+        "evidence": {
+          "audit_sha256": "a462df90e52109d1bd7fc92800f201ed9a587bda7d3baa13c292a7c45d80a743",
+          "owner_pull_request": 1,
+          "proposal_sha256": "414db285044fa6bfbf16da088d9fb3a1467173f0df4a5a6aa3f95d49065427e1"
+        },
+        "nonvacuity": "Spectral decompositions of any two density matrices give a feasible finite ensemble by product weights. Positive dimensions have trace-one rank-one projectors, and dimension six realizes a mixed middle state.",
+        "preparer": "site-publication-328ab0faf4a2c2619c46065ca807341c40158495",
+        "reviewer": "site-review-NRSbR9MmPcikd18by1KeeZ32GobEoMqc0k6EEVmY-PI",
+        "source_sha256": "9b130dd32776884a89eee76901b3aa42e7b2dfa47a4ce6b5f5d6c86ef585ea2b",
+        "target_digest": "6820755fe0ccc4ecaca86b2ab362141d5ec11afcfa8ce0414fffec4362ef82ee"
+      },
       "source": {
         "authors": [
           "Géza Tóth",
@@ -35,7 +59,7 @@
         "revision": "328ab0faf4a2c2619c46065ca807341c40158495",
         "sha256": "9b130dd32776884a89eee76901b3aa42e7b2dfa47a4ce6b5f5d6c86ef585ea2b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6820755fe0ccc4ecaca86b2ab362141d5ec11afcfa8ce0414fffec4362ef82ee"
     }
   }
