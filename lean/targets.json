@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-075326-FE85-TothPitrikDecompositionWassersteinTriangle",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each finite-dimensional complex Hilbert space and finite family of Hermitian observables \\(H_1,\\ldots,H_N\\), define the squared cost of unit vectors \\(\\psi,\\phi\\) by\n\\[\nc_H(\\psi,\\phi)=\\tfrac12\\sum_{n=1}^N\\bigl(\\langle\\psi,H_n\\psi\\rangle-\\langle\\phi,H_n\\phi\\rangle\\bigr)^2.\n\\]\nFor density matrices \\(\\rho,\\sigma\\), let \\(\\widetilde D_{\\mathrm{DPT,decomp}}(\\rho,\\sigma)\\) be the nonnegative square root of the minimum of \\(\\sum_k p_k c_H(\\psi_k,\\phi_k)\\) over common-weight finite pure-state ensembles satisfying\n\\[\n\\sum_k p_k|\\psi_k\\rangle\\langle\\psi_k|=\\rho,\\qquad\n\\sum_k p_k|\\phi_k\\rangle\\langle\\phi_k|=\\sigma .\n\\]\nDoes\n\\[\n\\widetilde D_{\\mathrm{DPT,decomp}}(\\rho,\\tau)\n\\le \\widetilde D_{\\mathrm{DPT,decomp}}(\\rho,\\omega)\n   +\\widetilde D_{\\mathrm{DPT,decomp}}(\\omega,\\tau)\n\\]\nhold for every such observable family and every triple of density matrices \\(\\rho,\\omega,\\tau\\), with \\(\\omega\\) allowed to be mixed?",
+          "title": "Triangle inequality for the Tóth–Pitrik decomposition quantum Wasserstein distance",
+          "value": "Determines whether optimal transport between pure-state ensembles inherits the triangle inequality on density matrices when the two transports may use different decompositions of the middle state."
+        },
+        "zh": {
+          "statement": "给定任意有限维复希尔伯特空间及其上的有限厄米可观测量族 \\(H_1,\\ldots,H_N\\)，定义单位向量 \\(\\psi,\\phi\\) 的平方代价为\n\\[\nc_H(\\psi,\\phi)=\\tfrac12\\sum_{n=1}^N\\bigl(\\langle\\psi,H_n\\psi\\rangle-\\langle\\phi,H_n\\phi\\rangle\\bigr)^2.\n\\]\n对密度矩阵 \\(\\rho,\\sigma\\)，定义 \\(\\widetilde D_{\\mathrm{DPT,decomp}}(\\rho,\\sigma)\\) 为 \\(\\sum_k p_k c_H(\\psi_k,\\phi_k)\\) 的最小值的非负平方根，其中取遍满足\n\\[\n\\sum_k p_k|\\psi_k\\rangle\\langle\\psi_k|=\\rho,\\qquad\n\\sum_k p_k|\\phi_k\\rangle\\langle\\phi_k|=\\sigma\n\\]\n的所有共用权重的有限纯态分解。对于每一组这样的可观测量和任意三个密度矩阵 \\(\\rho,\\omega,\\tau\\)，允许中间态 \\(\\omega\\) 为混态，是否总有\n\\[\n\\widetilde D_{\\mathrm{DPT,decomp}}(\\rho,\\tau)\n\\le \\widetilde D_{\\mathrm{DPT,decomp}}(\\rho,\\omega)\n   +\\widetilde D_{\\mathrm{DPT,decomp}}(\\omega,\\tau)\n\\]",
+          "title": "Tóth–Pitrik 纯态分解量子 Wasserstein 距离的三角不等式",
+          "value": "判定中间密度矩阵的两侧运输允许采用不同纯态分解时，纯态的三角不等式能否经分解上的优化推广到密度矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Géza Tóth",
+          "József Pitrik"
+        ],
+        "locator": "§III C.3, “Triangle inequality,” pp. 11–12. The opening paragraph asks about the triangle inequality, and Theorem 10, Eq. (114), proves the pure-middle-state case. See Eqs. (81)–(83), pp. 8–9, and Eq. (19), p. 3, for the definition.",
+        "path": "README.md",
+        "prior_credit": "Tóth and Pitrik raise the triangle inequality question and prove the pure-middle-state case in Theorem 10. TrureTuring gives a six-dimensional counterexample with a mixed middle state and formalizes it for the finite-ensemble expectation-cost definition.",
+        "revision": "328ab0faf4a2c2619c46065ca807341c40158495",
+        "sha256": "9b130dd32776884a89eee76901b3aa42e7b2dfa47a4ce6b5f5d6c86ef585ea2b"
+      },
+      "state": "preparing",
+      "target_digest": "6820755fe0ccc4ecaca86b2ab362141d5ec11afcfa8ce0414fffec4362ef82ee"
+    }
+  }
 }
