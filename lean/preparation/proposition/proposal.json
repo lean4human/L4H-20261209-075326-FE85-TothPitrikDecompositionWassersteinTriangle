@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each finite-dimensional complex Hilbert space and finite family of Hermitian observables \\(H_1,\\ldots,H_N\\)",
+      "id": "observable-family",
+      "lean_fragment": "∀ (d N : ℕ) (H : Fin N → Matrix (Fin d) (Fin d) ℂ),\n    (∀ n, (H n).IsHermitian)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each density matrix is positive semidefinite with trace one.",
+      "id": "density-matrices",
+      "lean_fragment": "ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c_H(\\psi,\\phi)=\\tfrac12\\sum_{n=1}^N\\bigl(\\langle\\psi,H_n\\psi\\rangle-\\langle\\phi,H_n\\phi\\rangle\\bigr)^2.",
+      "id": "pure-state-cost",
+      "lean_fragment": "(1 / 2) * ∑ n, (expectation (H n) ψ - expectation (H n) φ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_k p_k|\\psi_k\\rangle\\langle\\psi_k|=\\rho,\\qquad\n\\sum_k p_k|\\phi_k\\rangle\\langle\\phi_k|=\\sigma .",
+      "id": "common-weight-ensembles",
+      "lean_fragment": "  K : ℕ\n  p : Fin K → ℝ\n  ψ : Fin K → Fin d → ℂ\n  φ : Fin K → Fin d → ℂ\n  nonneg : ∀ k, 0 ≤ p k\n  mass : ∑ k, p k = 1\n  unit_left : ∀ k, star (ψ k) ⬝ᵥ ψ k = 1\n  unit_right : ∀ k, star (φ k) ⬝ᵥ φ k = 1\n  left : ∑ k, (p k : ℂ) • vecMulVec (ψ k) (star (ψ k)) = ρ\n  right : ∑ k, (p k : ℂ) • vecMulVec (φ k) (star (φ k)) = σ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the nonnegative square root of the minimum of \\(\\sum_k p_k c_H(\\psi_k,\\phi_k)\\) over common-weight finite pure-state ensembles",
+      "id": "optimization-and-square-root",
+      "lean_fragment": "  {c | ∃ q : Ensemble ρ σ, c = ∑ k, q.p k * pureCost H (q.ψ k) (q.φ k)}\n\n/-- The nonnegative square root of the infimum of the costs in equation (83). -/\nnoncomputable def TothPitrikDecomposition.distance {d N : ℕ}\n    (H : Fin N → Matrix (Fin d) (Fin d) ℂ)\n    (ρ σ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  Real.sqrt (sInf (costs H ρ σ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\widetilde D_{\\mathrm{DPT,decomp}}(\\rho,\\tau)\n\\le \\widetilde D_{\\mathrm{DPT,decomp}}(\\rho,\\omega)\n   +\\widetilde D_{\\mathrm{DPT,decomp}}(\\omega,\\tau)\n\\]\nhold for every such observable family and every triple of density matrices \\(\\rho,\\omega,\\tau\\), with \\(\\omega\\) allowed to be mixed?",
+      "id": "triangle-with-arbitrary-middle",
+      "lean_fragment": "TothPitrikDecomposition.distance H ρ τ ≤\n        TothPitrikDecomposition.distance H ρ ω + TothPitrikDecomposition.distance H ω τ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-328ab0faf4a2c2619c46065ca807341c40158495",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether the square root of the optimized common-weight pure-pair cost satisfies the triangle inequality for every finite family of Hermitian observables and every triple of density matrices.",
+      "credit": "Géza Tóth and József Pitrik pose the question in §III.C.3 and prove the pure-middle-state case in Theorem 10. TrureTuring supplies the six-dimensional counterexample at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "An intermediate density matrix can have several pure-state decompositions, so two optimal transports through it can use different intermediate ensembles.",
+      "statement": "For each finite-dimensional complex Hilbert space and finite family of Hermitian observables \\(H_1,\\ldots,H_N\\), define the squared cost of unit vectors \\(\\psi,\\phi\\) by\n\\[\nc_H(\\psi,\\phi)=\\tfrac12\\sum_{n=1}^N\\bigl(\\langle\\psi,H_n\\psi\\rangle-\\langle\\phi,H_n\\phi\\rangle\\bigr)^2.\n\\]\nFor density matrices \\(\\rho,\\sigma\\), let \\(\\widetilde D_{\\mathrm{DPT,decomp}}(\\rho,\\sigma)\\) be the nonnegative square root of the minimum of \\(\\sum_k p_k c_H(\\psi_k,\\phi_k)\\) over common-weight finite pure-state ensembles satisfying\n\\[\n\\sum_k p_k|\\psi_k\\rangle\\langle\\psi_k|=\\rho,\\qquad\n\\sum_k p_k|\\phi_k\\rangle\\langle\\phi_k|=\\sigma .\n\\]\nDoes\n\\[\n\\widetilde D_{\\mathrm{DPT,decomp}}(\\rho,\\tau)\n\\le \\widetilde D_{\\mathrm{DPT,decomp}}(\\rho,\\omega)\n   +\\widetilde D_{\\mathrm{DPT,decomp}}(\\omega,\\tau)\n\\]\nhold for every such observable family and every triple of density matrices \\(\\rho,\\omega,\\tau\\), with \\(\\omega\\) allowed to be mixed?",
+      "title": "Triangle inequality for the Tóth–Pitrik decomposition quantum Wasserstein distance"
+    },
+    "zh": {
+      "contribution": "目标量化任意有限维复空间、任意共同的有限厄米可观测量族及任意三个密度矩阵，询问式（83）定义的分解距离是否满足三角不等式。",
+      "credit": "Géza Tóth 与 József Pitrik 在第 III.C.3 节提出问题，在定理 10 证明中间态为纯态的情形。TrureTuring 在固定提交 837f9c718ae0607cf45876459311ba4677717d22 给出六维反例。",
+      "motivation": "同一中间密度矩阵可以有多种纯态分解，因此经过它的两段最优运输可能使用不同的中间分解。",
+      "statement": "给定任意有限维复希尔伯特空间及其上的有限厄米可观测量族 \\(H_1,\\ldots,H_N\\)，定义单位向量 \\(\\psi,\\phi\\) 的平方代价为\n\\[\nc_H(\\psi,\\phi)=\\tfrac12\\sum_{n=1}^N\\bigl(\\langle\\psi,H_n\\psi\\rangle-\\langle\\phi,H_n\\phi\\rangle\\bigr)^2.\n\\]\n对密度矩阵 \\(\\rho,\\sigma\\)，定义 \\(\\widetilde D_{\\mathrm{DPT,decomp}}(\\rho,\\sigma)\\) 为 \\(\\sum_k p_k c_H(\\psi_k,\\phi_k)\\) 的最小值的非负平方根，其中取遍满足\n\\[\n\\sum_k p_k|\\psi_k\\rangle\\langle\\psi_k|=\\rho,\\qquad\n\\sum_k p_k|\\phi_k\\rangle\\langle\\phi_k|=\\sigma\n\\]\n的所有共用权重的有限纯态分解。对于每一组这样的可观测量和任意三个密度矩阵 \\(\\rho,\\omega,\\tau\\)，允许中间态 \\(\\omega\\) 为混态，是否总有\n\\[\n\\widetilde D_{\\mathrm{DPT,decomp}}(\\rho,\\tau)\n\\le \\widetilde D_{\\mathrm{DPT,decomp}}(\\rho,\\omega)\n   +\\widetilde D_{\\mathrm{DPT,decomp}}(\\omega,\\tau)\n\\]",
+      "title": "Tóth–Pitrik 纯态分解量子 Wasserstein 距离的三角不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-075326-FE85-TothPitrikDecompositionWassersteinTriangle",
+  "review_scope": {
+    "boundary_cases": "Dimension zero has no trace-one state, and an empty observable family gives zero distance. Empty ensembles fail mass one. Zero weights, repeated states and pure middle states are allowed.",
+    "correspondence": {
+      "conclusion": "The proposition asks if the direct distance from ρ to τ is at most the distance from ρ to ω plus that from ω to τ for every admissible triple.",
+      "correspondence": "Choose orthonormal coordinates and represent pure states by unit vectors. Spectral decompositions give feasible finite ensembles. The compact convex hull of the two projectors and the cost has an attained minimum on the slice with fixed marginals, identifying sInf with the source minimum.",
+      "definitions": "Use Eq. (19) for the two marginals, Eqs. (81) and (82) for the squared pure-state expectation cost, and Eq. (83) for its minimum weighted average before taking the square root.",
+      "hypotheses": "The inputs use finite dimension, a common finite family of Hermitian observables, and three density matrices. Each transport uses unit pure-state representatives and its own common probability weights.",
+      "reviewer": "site-review-NRSbR9MmPcikd18by1KeeZ32GobEoMqc0k6EEVmY-PI",
+      "scope": "The general Eq. (83) question allows mixed ω. Theorem 10 concerns pure ω. The separate Eq. (90) distance, the full observable family in Eq. (99) and Conjecture 1 in Eq. (98) have their own scopes.",
+      "source_statement": "Tóth and Pitrik, arXiv:2506.14523v6, §III.C.3, p. 11, asks for the triangle inequality and singles out the Eq. (83) decomposition distance. Theorem 10, Eq. (114), p. 12, states and proves it for pure ω."
+    },
+    "dependencies": "The mathematical inputs are Eqs. (19), (81)–(83), (114) and the compactness of the convex hull of the pure-pair projector and cost triples in finite dimension. The Lean target uses Mathlib matrix operations, finite sums, sInf and Real.sqrt.",
+    "domains": "Finite-dimensional complex Hilbert spaces use an orthonormal basis indexed by Fin d. The finite observable and ensemble families are indexed by Fin N and Fin K. The weights and costs are real.",
+    "nonvacuity": "Spectral decompositions of any two density matrices give a feasible finite ensemble by product weights. Positive dimensions have trace-one rank-one projectors, and dimension six realizes a mixed middle state.",
+    "preparer": "site-publication-328ab0faf4a2c2619c46065ca807341c40158495",
+    "reviewer": "site-review-NRSbR9MmPcikd18by1KeeZ32GobEoMqc0k6EEVmY-PI",
+    "source_sha256": "9b130dd32776884a89eee76901b3aa42e7b2dfa47a4ce6b5f5d6c86ef585ea2b",
+    "target_digest": "6820755fe0ccc4ecaca86b2ab362141d5ec11afcfa8ce0414fffec4362ef82ee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Géza Tóth",
+      "József Pitrik"
+    ],
+    "locator": "§III C.3, “Triangle inequality,” pp. 11–12. The opening paragraph asks about the triangle inequality, and Theorem 10, Eq. (114), proves the pure-middle-state case. See Eqs. (81)–(83), pp. 8–9, and Eq. (19), p. 3, for the definition.",
+    "path": "README.md",
+    "prior_credit": "Tóth and Pitrik raise the triangle inequality question and prove the pure-middle-state case in Theorem 10. TrureTuring gives a six-dimensional counterexample with a mixed middle state and formalizes it for the finite-ensemble expectation-cost definition.",
+    "revision": "328ab0faf4a2c2619c46065ca807341c40158495",
+    "sha256": "9b130dd32776884a89eee76901b3aa42e7b2dfa47a4ce6b5f5d6c86ef585ea2b"
+  },
+  "source_digest": "9b130dd32776884a89eee76901b3aa42e7b2dfa47a4ce6b5f5d6c86ef585ea2b",
+  "sources": {
+    "README.md": {
+      "sha256": "9b130dd32776884a89eee76901b3aa42e7b2dfa47a4ce6b5f5d6c86ef585ea2b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\ndef TothPitrikDecomposition.IsDensity {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- The expectation of a Hermitian observable in a unit vector. -/\nnoncomputable def TothPitrikDecomposition.expectation {d : ℕ}\n    (H : Matrix (Fin d) (Fin d) ℂ) (ψ : Fin d → ℂ) : ℝ :=\n  (star ψ ⬝ᵥ H *ᵥ ψ).re\n\n/-- The squared pure-state cost in equations (81) and (82). -/\nnoncomputable def TothPitrikDecomposition.pureCost {d N : ℕ}\n    (H : Fin N → Matrix (Fin d) (Fin d) ℂ) (ψ φ : Fin d → ℂ) : ℝ :=\n  (1 / 2) * ∑ n, (expectation (H n) ψ - expectation (H n) φ) ^ 2\n\n/-- A common-weight pair of finite pure-state ensembles as in equation (19). -/\nstructure TothPitrikDecomposition.Ensemble {d : ℕ} (ρ σ : Matrix (Fin d) (Fin d) ℂ) where\n  K : ℕ\n  p : Fin K → ℝ\n  ψ : Fin K → Fin d → ℂ\n  φ : Fin K → Fin d → ℂ\n  nonneg : ∀ k, 0 ≤ p k\n  mass : ∑ k, p k = 1\n  unit_left : ∀ k, star (ψ k) ⬝ᵥ ψ k = 1\n  unit_right : ∀ k, star (φ k) ⬝ᵥ φ k = 1\n  left : ∑ k, (p k : ℂ) • vecMulVec (ψ k) (star (ψ k)) = ρ\n  right : ∑ k, (p k : ℂ) • vecMulVec (φ k) (star (φ k)) = σ\n\ndef TothPitrikDecomposition.costs {d N : ℕ} (H : Fin N → Matrix (Fin d) (Fin d) ℂ)\n    (ρ σ : Matrix (Fin d) (Fin d) ℂ) : Set ℝ :=\n  {c | ∃ q : Ensemble ρ σ, c = ∑ k, q.p k * pureCost H (q.ψ k) (q.φ k)}\n\n/-- The nonnegative square root of the infimum of the costs in equation (83). -/\nnoncomputable def TothPitrikDecomposition.distance {d N : ℕ}\n    (H : Fin N → Matrix (Fin d) (Fin d) ℂ)\n    (ρ σ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  Real.sqrt (sInf (costs H ρ σ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d N : ℕ) (H : Fin N → Matrix (Fin d) (Fin d) ℂ),\n    (∀ n, (H n).IsHermitian) →\n    ∀ ρ ω τ,\n      TothPitrikDecomposition.IsDensity ρ →\n      TothPitrikDecomposition.IsDensity ω →\n      TothPitrikDecomposition.IsDensity τ →\n      TothPitrikDecomposition.distance H ρ τ ≤\n        TothPitrikDecomposition.distance H ρ ω + TothPitrikDecomposition.distance H ω τ\n",
+    "state": "preparing",
+    "target_digest": "6820755fe0ccc4ecaca86b2ab362141d5ec11afcfa8ce0414fffec4362ef82ee"
+  },
+  "target_id": "proposition"
+}
