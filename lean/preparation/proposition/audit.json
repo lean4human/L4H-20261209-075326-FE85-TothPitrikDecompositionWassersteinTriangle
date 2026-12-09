@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero has no trace-one density matrix. An empty observable family gives an empty sum and zero distance on every admissible leg.",
+      "clause": "observable-family",
+      "conclusion": "The one family chosen by these binders determines the cost of all three legs for every eligible triple.",
+      "definitions": "An orthonormal basis identifies a finite-dimensional complex Hilbert space with complex coordinates on Fin d. Each H n is a matrix on this same space.",
+      "dependencies": "Section II.A calls the H n Hermitian, and Eq. (81) sums over that family. Section III.C.2 introduces the separate full-family restriction in Eq. (99).",
+      "hypotheses": "Every member of the family is Hermitian. The quantifier imposes no commutativity, independence, completeness or normalization constraints.",
+      "nonvacuity": "Dimension one with a scalar real observable and the trace-one scalar state is admissible. The counterexample has dimension six and seven observables.",
+      "quantifiers": "Each natural dimension and each natural family size are universally quantified, followed by the whole indexed family of matrices.",
+      "scope_and_credit": "Tóth and Pitrik introduce the observables. Theorem 10 in §III.C.3 uses the decomposition distance, and §IV subsequently specializes it to the normalized full family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-one states and singular mixed states satisfy the same definition. Repeated states are allowed, and the empty matrix has trace zero.",
+      "clause": "density-matrices",
+      "conclusion": "Each triple satisfying those conditions is eligible for the comparison from ρ to τ through ω.",
+      "definitions": "Positive semidefiniteness includes Hermitian symmetry and nonnegativity of the quadratic form. The separate trace identity normalizes the eigenvalues to sum to one.",
+      "dependencies": "Eq. (17) gives the spectral decomposition and Eq. (114) names the three density matrices. Lean uses Mathlib's matrix positivity and trace predicates.",
+      "hypotheses": "The matrix dimension is shared with the observables. All three matrices are positive semidefinite with trace one, with arbitrary rank and no distinctness requirement.",
+      "nonvacuity": "Rank-one projectors of unit vectors supply density matrices in every positive dimension. Half the projector onto a two-dimensional block is a mixed example.",
+      "quantifiers": "Each of the three matrix variables independently ranges over the same matrix space, and each has its own density hypothesis.",
+      "scope_and_credit": "The three density hypotheses encode the domain used by Tóth and Pitrik. Theorem 10 additionally restricts its own ω to rank one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical vectors, or vectors with identical expectations for the family, have zero cost. A global phase on either vector does not change its quadratic forms.",
+      "clause": "pure-state-cost",
+      "conclusion": "The expression is the squared pure-pair cost entering Eq. (83). Weighted summation happens at the ensemble level before the square root is taken.",
+      "definitions": "The preceding Lean definition computes the real part of the conjugate-vector quadratic form. Hermitian symmetry makes the form real, and pureCost takes half the sum of squared differences.",
+      "dependencies": "Eq. (81) gives the half-weighted squared expectation differences and Eq. (82) identifies them with the modified pure-state squared distance.",
+      "hypotheses": "The ensemble requires both vectors to be unit vectors. The target's Hermiticity hypothesis applies to each operator entering their expectations.",
+      "nonvacuity": "For the diagonal observable with entries zero and one, the two coordinate unit vectors have squared cost one half.",
+      "quantifiers": "For each pair of vectors in an admissible ensemble, the sum runs over every observable in the fixed finite family.",
+      "scope_and_credit": "Eqs. (81) and (82) are due to Tóth and Pitrik. The frozen code uses their explicit expectation formula on pure-state pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The mass condition excludes the empty ensemble. Zero-weight terms can be deleted and vector entries may repeat. Distinct legs may use different ensembles of the same state.",
+      "clause": "common-weight-ensembles",
+      "conclusion": "A witness supplies a feasible decomposition for one leg of the triangle. Each leg optimizes over the witnesses for its own pair of marginals.",
+      "definitions": "The star dot product is the squared norm. Multiplication of a vector by its conjugate row gives the rank-one projector, and the two weighted sums prescribe the marginals.",
+      "dependencies": "Eq. (18) expands the separable coupling in paired pure states, and Eqs. (19a) and (19b) impose the two marginals with the same p k.",
+      "hypotheses": "Every weight is nonnegative, their sum is one, every vector is unit, and the two weighted matrix sums equal the ordered input matrices.",
+      "nonvacuity": "Spectrally decompose the two density matrices and pair every eigenvector from one decomposition with every eigenvector from the other using the product of their weights.",
+      "quantifiers": "The cost set ranges over all finite lengths K and all pairs of indexed vector families with a single real probability vector.",
+      "scope_and_credit": "The common-weight constraint implements Tóth and Pitrik's Eq. (19) on each leg. A joint ensemble for all three legs would add a condition absent from the source question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal density marginals have a zero-cost witness by pairing a spectral ensemble with itself. Any countable ensemble has a barycenter in the same closed convex hull.",
+      "clause": "optimization-and-square-root",
+      "conclusion": "The cost coordinate attains a minimum on the slice. Carathéodory gives a finite witness at the minimizer, so sInf is the paper's minimum and Real.sqrt gives its nonnegative square root.",
+      "definitions": "The cost is the weighted average of pureCost and distance is Real.sqrt of its infimum. The graph of the continuous pure-pair cost with the two projectors has compact image, so its finite-dimensional convex hull is compact.",
+      "dependencies": "Eq. (83) sets the square of the distance equal to the minimum with Eq. (19) constraints, and §III.D restates it in Eq. (120). The attainment argument uses compactness and Carathéodory.",
+      "hypotheses": "Density marginals give a nonempty slice of that convex hull by product spectral weights. Fixing both matrix coordinates gives a closed slice, and each squared cost is nonnegative.",
+      "nonvacuity": "Product spectral weights give a finite feasible decomposition on each of the three legs for every admissible triple.",
+      "quantifiers": "Every real cost arising from an admissible finite decomposition belongs to the set. The infimum ranges over all such costs for the chosen two marginals.",
+      "scope_and_credit": "Tóth and Pitrik supply the optimization formula. Compactness explains the mathematical correspondence between the frozen infimum and the source minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pure-middle-state case is included. Equality is allowed, for instance when all three states agree, and a strict reversed inequality for one admissible triple refutes the assertion.",
+      "clause": "triangle-with-arbitrary-middle",
+      "conclusion": "Eq. (114) writes the sum of the short distances minus the long distance as nonnegative. Rearranging gives precisely the weak inequality in wishpool_target_prop.",
+      "definitions": "Each occurrence of distance is the nonnegative square root of the optimized decomposition cost of its own ordered pair.",
+      "dependencies": "The opening paragraph of §III.C.3 selects Eq. (83), and Theorem 10 specifies the direction and pure-middle-state result. Eq. (90) defines a separate optimization.",
+      "hypotheses": "The same family is used on all legs. The matrix ω is subject to the density condition and may have any admissible rank.",
+      "nonvacuity": "The six-dimensional TrureTuring example has three density matrices and seven Hermitian observables. Its middle state has rank two and its long distance strictly exceeds the sum of the short distances.",
+      "quantifiers": "For every dimension, family and ordered triple of density matrices the proposition asserts the weak triangle inequality, including triples with mixed ω.",
+      "scope_and_credit": "Tóth and Pitrik raise the general question and prove the pure-middle-state restriction. The general counterexample is due to TrureTuring and its Lean declaration is result at the pinned commit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "414db285044fa6bfbf16da088d9fb3a1467173f0df4a5a6aa3f95d49065427e1",
+  "repository": "lean4human/L4H-20261209-075326-FE85-TothPitrikDecompositionWassersteinTriangle",
+  "reviewer_operation": "site-review-NRSbR9MmPcikd18by1KeeZ32GobEoMqc0k6EEVmY-PI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the general Eq. (83) question selected in the opening paragraph of §III.C.3 of arXiv:2506.14523v6. The six clauses cover the finite Hilbert and observable domains, the density hypotheses, the pure-state cost from Eqs. (81) and (82), the paired marginal constraints in Eq. (19), the full ensemble optimization and square root, and the weak inequality of Eq. (114) with unrestricted middle density matrix. Compactness and finite convex representation identify the infimum with the stated minimum. Theorem 10 restricts its own middle state to be pure.",
+  "source_digest": "9b130dd32776884a89eee76901b3aa42e7b2dfa47a4ce6b5f5d6c86ef585ea2b",
+  "target_id": "proposition"
+}
